@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import MobileNav from '@/components/MobileNav';
+import AdSenseScript from '@/components/AdSenseScript';
 
 const NAV_LINKS = [
   { href: '/', label: 'Converter' },
@@ -26,12 +27,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4968149586636962"
-          crossOrigin="anonymous"
-        />
+        {/* Google AdSense (skipped on airport and airline detail pages) */}
+        <AdSenseScript />
 
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZ2K8FWYQT"></script>
